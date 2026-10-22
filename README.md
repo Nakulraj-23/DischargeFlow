@@ -69,5 +69,5 @@ DischargeFlow enforces a decoupled frontend mapping directly to a robust, synchr
 
 <br />
 <div align="center">
-  <sub>Built with ❤️ by <strong>ftaakash</strong></sub>
+  <sub>Built with ❤️ by <strong>Nakul</strong></sub>
 </div>
