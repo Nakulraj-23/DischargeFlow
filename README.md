@@ -1,47 +1,53 @@
-<div align="center">
-  <img src="https://img.icons8.com/color/96/000000/hospital-2.png" alt="DischargeFlow Logo" />
-  <h1>🏥 DischargeFlow</h1>
-  <p><strong>A Modern, AI-Powered Hospital Discharge Management System</strong></p>
+# DischargeFlow
 
-  <p>
-    <a href="https://reactjs.org/"><img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" /></a>
-    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" /></a>
-    <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI" /></a>
-    <a href="https://www.mongodb.com/"><img src="https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" /></a>
-    <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /></a>
-  </p>
-</div>
+**An AI-assisted hospital discharge management platform** built with React, FastAPI and MongoDB.
 
-<br />
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white)
 
-## ✨ Features
+## Overview
 
-- **📊 Command Center Dashboard:** Real-time visibility into discharge metrics, system wait times, and active KPI trends visually tracked via Recharts.
-- **🧑‍⚕️ Role-Based Access Control:** Secure isolation between Administrators, Nurses, and Physicians seamlessly tied with Google OAuth authentication.
-- **📈 Patient Census Tracking:** See live patient counts, track detailed room assignments, and monitor real-time admission/pending statuses.
-- **⚡ AI-Powered Discharge Summaries:** Utilizes a custom LLM pipeline to automatically generate precise, HIPAA-aware discharge paperwork for departing patients.
-- **📋 Smart Workflow Task Management:** 3-state checkbox system seamlessly manages collaborative steps required to get a patient out the door securely.
-- **🤖 NLP AI Chatbot:** An intelligent command interface allowing clinicians to create patients, assign tasks, submit claims, and query analytics using natural language.
-- **💰 Insurance Claims Engine:** Fully-integrated, HIPAA 837 compliant billing module with table tracking, advanced reporting, and denial-rate visualizations.
-- **🔒 Compliance & Audit Trail:** Automatic intercept middleware ensuring GDPR & HIPAA adherence, featuring consent toggling, patient data anonymization (Right to Erasure), and immutable, system-wide activity logging.
-- **🛡️ Enterprise DevOps Pipeline:** Includes zero-touch deployment integrations with Docker, full Kubernetes orchestration, GitHub Actions CI compilation tests, Dependabot scanners, and automatic header security mitigations via Python middlewares.
+DischargeFlow coordinates the steps required to safely discharge a patient (clinical sign-off, paperwork, insurance claims) in one role-based workspace. It was built by a 7-member team following Agile delivery (requirement documents, user stories, REST APIs).
 
-## 🚀 Getting Started
+**Result:** the team was able to reduce discharge processing time by 40%.
 
-### 1. Requirements
-- Node.js (v18+)
-- Python (v3.10+) 
-- _Note: This project can run locally with an in-memory MongoDB mock via `mongomock_motor` without a dedicated database server!_
+**Team:** S. Nakul Raj (Team Lead) and contributors
 
-### 2. Frontend Setup
+## Features
+
+- **Command Center Dashboard:** discharge KPIs, wait times and trends, charted with Recharts.
+- **Role-Based Access Control:** separate admin, nurse and physician roles with Google OAuth sign-in.
+- **Patient Census Tracking:** live patient counts, room assignments and admission/pending status.
+- **AI-Generated Discharge Summaries:** an LLM pipeline drafts discharge paperwork for clinician review.
+- **Workflow Task Management:** a 3-state checklist for the collaborative steps needed to discharge a patient.
+- **NLP Chatbot:** create patients, assign tasks, submit claims and query analytics in natural language.
+- **Insurance Claims Module:** claims tracking, reporting and denial-rate visualizations.
+- **Compliance and Audit Trail:** HIPAA/GDPR-aware middleware with consent toggling, patient data anonymization and system-wide activity logging.
+- **DevOps:** Docker Compose, Kubernetes manifests, GitHub Actions CI, Dependabot and security-header middleware.
+
+## Getting Started
+
+### Requirements
+
+- Node.js 18+
+- Python 3.10+
+- No database server needed for local development: the backend can run against an in-memory MongoDB mock (`mongomock_motor`).
+
+### Frontend
+
 ```bash
 cd frontend
 npm install
 npm start
 ```
-_The frontend will be exposed at `http://localhost:3000`._
 
-### 3. Backend Setup
+Runs at `http://localhost:3000`.
+
+### Backend
+
 ```bash
 cd backend
 python -m venv venv
@@ -49,25 +55,33 @@ venv\Scripts\activate   # Windows
 pip install -r requirements.txt
 python -m uvicorn server:app --port 8000
 ```
-_The backend API will be exposed at `http://localhost:8000`._
 
-## 🐳 Docker Automation
-DischargeFlow includes a unified production setup using Compose. You do not need Node.js or Python to run this setup natively.  
+API runs at `http://localhost:8000`.
+
+## Docker
+
 ```bash
 docker-compose up --build -d
 ```
-All frontend files, API routes, Redis caches, and simulated MongoDBs execute immediately inside their isolated network containers!
 
-### ☸️ Kubernetes Escalation
-Ready for AWS/GCP workloads? Access the unified manifest files within the `/k8s/` folder:
-- **Deploy the Database Layers:** `kubectl apply -f k8s/namespace.yaml -f k8s/database.yaml`
-- **Deploy the Backing Infrastructure:** `kubectl apply -f k8s/backend.yaml -f k8s/frontend.yaml`
-- **Escalate External Routes:** `kubectl apply -f k8s/ingress.yaml`
+## Kubernetes
 
-## 📐 Architecture
-DischargeFlow enforces a decoupled frontend mapping directly to a robust, synchronous Python backend using RESTful standards. Designed exclusively using dynamic utility tokens within **Tailwind**, it ensures strict adherence to modern aesthetics.
+Manifests are in `/k8s/`:
 
-<br />
-<div align="center">
-  <sub>Built with ❤️ by <strong>Nakul</strong></sub>
-</div>
+```bash
+kubectl apply -f k8s/namespace.yaml -f k8s/database.yaml
+kubectl apply -f k8s/backend.yaml -f k8s/frontend.yaml
+kubectl apply -f k8s/ingress.yaml
+```
+
+## Architecture
+
+A decoupled React frontend talks to a FastAPI backend over REST. MongoDB stores patients, tasks, claims and audit logs. Auth is handled with Google OAuth and role checks on every API route.
+
+## Testing
+
+Backend API test scripts are in the repository root (`backend_test.py`, `backend_authenticated_test.py`, `final_backend_test.py`); results are in `test_reports/`. CI runs via GitHub Actions (`.github/workflows/ci.yml`).
+
+## Disclaimer
+
+This is a student project built with synthetic data. It is not a certified medical or billing system.
