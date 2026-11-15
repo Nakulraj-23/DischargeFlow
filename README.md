@@ -20,7 +20,7 @@ tracks insurance claims, and keeps an audit trail of every action.
 > not been audited for HIPAA or GDPR compliance. See [Limitations](#limitations).
 
 **Contents:** [What it does](#what-it-does) · [Screenshots](#screenshots) · [Architecture](#architecture) ·
-[Quickstart](#quickstart) · [API](#api) · [Limitations](#limitations) · [Docs](#docs)
+[Quickstart](#quickstart) · [API](#api) · [Limitations](#limitations) · [Docs](#docs) · [Team](#team)
 
 ## What it does
 
@@ -136,7 +136,9 @@ All routes are under `/api`. The full interactive reference is at `/docs` when t
 | [docs/DischargeFlow_Production_Specification.pdf](docs/DischargeFlow_Production_Specification.pdf) | The original specification |
 | [docs/design_guidelines.json](docs/design_guidelines.json) | Colour, type and layout rules for the dashboard |
 
-<br />
-<div align="center">
-  <sub>Built by <strong>Nakul</strong></sub>
-</div>
+## Team
+
+DischargeFlow is a team project by:
+
+- [ftaakash](https://github.com/ftaakash)
+- [Nakulraj-23](https://github.com/Nakulraj-23)
